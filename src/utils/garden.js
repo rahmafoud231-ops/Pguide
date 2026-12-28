@@ -9,12 +9,13 @@ export const storageError = 'Browser storage is unavailable or full. Changes cou
 
 export const today = localDay
 
-export function formatDate(value) {
-  return new Date(value + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+export function formatDate(value, locale = 'en-GB') {
+  return new Date(value + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-export function elapsed(value) {
+export function elapsed(value, locale) {
   const days = (Date.parse(today()) - Date.parse(value)) / 86400000
+  if (locale === 'ar-AE') return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(-days, 'day')
   return days <= 0 ? 'Today' : days === 1 ? '1 day ago' : days + ' days ago'
 }
 

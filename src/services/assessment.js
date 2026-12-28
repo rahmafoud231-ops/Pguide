@@ -3,13 +3,13 @@ import { validAnalysis } from '../utils/results'
 
 const invalid = 'The analysis was incomplete or unreadable. Review your answers before trying again.'
 
-export async function analyze(profile, signal) {
+export async function analyze(profile, signal, language = 'en') {
   const body = assessmentInput(profile)
   if (!body) throw new Error('We don’t recognize this plant name. Try a common name in Discover or choose a catalog plant.')
   let response
   try {
     response = await fetch('/api/assessment', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, language }), signal,
     })
   } catch {
     throw new Error('We couldn’t reach the assessment service. Check your connection and try again.')

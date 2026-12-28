@@ -49,8 +49,9 @@ function complete(input, context, output) {
   if (kind === 'recommend') entries.sort((a, b) => b.score - a.score)
   else output.plant = identity(selected, input)
   for (const item of kind === 'recommend' ? entries : [output]) {
-    const watering = item.guide.watering
-    if (!/moist|dry|dries|dried|damp/i.test(watering) ||
+    const watering = item.guide.watering.normalize('NFKC').replace(/[\u064B-\u065Fـ\u200B-\u200F]/g, '')
+    if (!/moist|dry|dries|dried|damp|رطوب|رطب|جفاف|جف|جاف|بلل/i.test(watering) ||
+      /(?:اسق|ارو|سقي|الري|تسق|ترو|ريها|الماء).{0,24}(?:يوميا|أسبوعيا|اسبوعيا|كل\s*(?:يوم|أسبوع|اسبوع|صباح|مساء|[0-9٠-٩]|ثلاث|أربع|خمسة)|مرتين|مرة في)/u.test(watering) ||
       /\bwater\s+(?:daily|weekly|every\s+\d+\s+days?)\b/i.test(watering)) return null
     item.classification = item.score >= 80 ? 'strong' : item.score >= 55 ? 'conditional' : 'challenging'
   }
@@ -92,7 +93,7 @@ export function assessmentRoute({
         }, timeout)
       })
       const raw = await Promise.race([generate(buildRequest(input, context), controller.signal), deadline])
-      const output = parseOutput(context.kind, raw)
+      const output = parseOutput(context.kind, raw, input.language)
       const result = output && complete(input, context, output)
       if (!result) return res.status(502).json({ error: 'Invalid assessment response.' })
       res.json(result)

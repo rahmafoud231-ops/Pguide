@@ -20,8 +20,8 @@
   border-radius: var(--radius-field);
 }
 .lookup { position: relative; }
-.lookup svg { position: absolute; top: 1rem; left: 1rem; pointer-events: none; }
-.lookup input { padding-left: 3rem; }
+.lookup svg { position: absolute; top: 1rem; inset-inline-start: 1rem; pointer-events: none; }
+.lookup input { padding-inline-start: 3rem; }
 .lookup input::placeholder { color: #536559; }
 .categories { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
 .categories button {

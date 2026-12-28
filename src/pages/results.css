@@ -51,7 +51,7 @@
 .fit-list dt { font-weight: 600; }
 .findings { padding: clamp(1.3rem,3vw,3rem); border: 1px solid var(--color-sage); align-self: start; }
 .findings div + div { margin-top: 2rem; }
-.findings ul { list-style: disc; padding-left: 1.2rem; }
+.findings ul { list-style: disc; padding-inline-start: 1.2rem; }
 .findings li + li { margin-top: .5rem; }
 .guide { border-block: 1px solid var(--color-sage); }
 .guide > div:first-child p:last-child { max-width: 38ch; }
@@ -61,13 +61,13 @@
   font-weight: 600; cursor: pointer; padding: 1.1rem 0; list-style: none;
 }
 .report summary::-webkit-details-marker { display: none; }
-.report summary svg:last-child { margin-left: auto; }
+.report summary svg:last-child { margin-inline-start: auto; }
 .report details[open] summary svg:last-child { transform: rotate(180deg); }
 .report summary:hover { text-decoration: underline; text-underline-offset: .3rem; }
 .guide details p { margin: 0 0 1.25rem 2.2rem; }
 .comparison > p:last-of-type { margin-bottom: 1.5rem; }
 .comparison button, .alternatives a {
-  display: grid; gap: 1.5rem; width: 100%; text-align: left; align-items: center;
+  display: grid; gap: 1.5rem; width: 100%; text-align: start; align-items: center;
   grid-template-columns: 76px 1fr auto; padding: 1.25rem;
 }
 .comparison button[aria-pressed=true] { background: var(--color-pale); box-shadow: inset 3px 0 var(--color-forest); }

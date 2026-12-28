@@ -33,7 +33,7 @@
   .skip { @apply absolute top-3 left-3 z-10 -translate-y-[200%] bg-cream p-3 focus:translate-y-0; }
   .wordmark { @apply inline-flex items-center gap-1 font-display text-4xl font-bold tracking-tight text-forest; }
   .masthead { @apply flex flex-wrap items-center gap-x-3 py-4 md:justify-between md:py-5; }
-  .masthead .wordmark { @apply mr-auto md:mr-0; }
+  .masthead .wordmark { @apply me-auto md:me-0; }
   .menu-button { @apply order-last grid size-11 place-items-center text-forest md:hidden; }
   #navigation { @apply order-last hidden w-full flex-col gap-1 pt-4 text-sm font-semibold md:order-none md:flex md:w-auto md:flex-row md:gap-8 md:pt-0; }
   #navigation.expanded { display: flex; }
@@ -56,3 +56,40 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+@media (min-width: 768px) and (max-width: 950px) {
+  .masthead.wrapper { padding-inline: 1rem; gap: .25rem; }
+  .masthead #navigation { gap: .7rem; }
+  .masthead .button { padding-inline: .7rem; }
+}
+.languages {
+  display: flex;
+  align-items: center;
+  font: 500 .875rem "DM Sans", Tajawal, sans-serif;
+  color: var(--color-forest);
+}
+.languages button { min-height: 44px; padding-inline: .35rem; }
+.languages span { color: var(--color-sage); }
+.languages [aria-pressed=true] { font-weight: 700; text-decoration: underline; text-underline-offset: .35rem; }
+:root[lang=ar] {
+  --font-sans: Tajawal, Tahoma, sans-serif;
+  --font-display: Tajawal, Tahoma, sans-serif;
+}
+:lang(ar) .wordmark { font-family: "Cormorant Garamond", Georgia, serif; }
+:root[dir=rtl] :is(h1,h2,h3,h4,.folio,.eyebrow,.kicker,.button,summary) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+:root[dir=rtl] .home h1 { font-size: clamp(2.25rem, 5vw, 5.25rem); }
+:root[dir=rtl] em { font-style: normal; }
+:root[dir=rtl] :is(.lucide-arrow-left,.lucide-arrow-right,.lucide-arrow-up-right) { scale: -1 1; }
+.dial span, .estimate i, [type=date] { direction: ltr; }
+@media (max-width: 540px) {
+  .masthead > .button { display: none; }
+}
+@media (max-width: 767px) {
+  .masthead .wordmark { margin-inline-end: auto; }
+  :root[dir=rtl] .timeline li { padding-inline: 4rem 0; }
+}
+
+@media (min-width: 541px) { #navigation .mobile-start { display: none; } }

@@ -9,7 +9,7 @@
 .care-page, .care-history { color: var(--color-forest); line-height: 1.6; overflow-wrap: anywhere; }
 .care-top { background: var(--color-pale); }
 .care-top .wrapper { display: flex; align-items: center; justify-content: space-between; padding-block: clamp(2rem,4vw,4rem); }
-.care-top img { width: min(24vw,14rem); margin-right: 7%; }
+.care-top img { width: min(24vw,14rem); margin-inline-end: 7%; }
 .care-page :is(h1,h2,h3), .care-history h2 {
   font: 600 clamp(2.1rem,3vw,3.25rem)/1.08 var(--font-display); letter-spacing: -.035em;
 }
@@ -62,12 +62,12 @@
 }
 @media (max-width: 860px) {
   .care-layout { grid-template-columns: minmax(0,1fr); }
-  .care-top img { margin-right: 0; }
+  .care-top img { margin-inline-end: 0; }
 }
 @media (max-width: 600px) {
   .care-top img { display: none; }
   .care-task { display: block; }
-  .care-task img { float: right; width: 4.4rem; margin: 0 0 .75rem .5rem; }
+  .care-task img { float: inline-end; width: 4.4rem; margin: 0 0 .75rem .5rem; }
   .task-caption { justify-content: start; }
   .care-task h3 { font-size: 1.65rem; }
   .care-task .task-buttons { gap: .5rem .7rem; }

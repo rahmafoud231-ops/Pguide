@@ -5,7 +5,7 @@
 }
 .garden-intro { background: var(--color-pale); }
 .garden-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: clamp(2rem,4vw,4rem); }
-.garden-heading img { width: min(23vw, 15rem); margin-right: 6%; }
+.garden-heading img { width: min(23vw, 15rem); margin-inline-end: 6%; }
 .journal :is(h1,h2), .report .plant-editor h2 {
   font: 600 clamp(2rem, 3vw, 3.2rem)/1.05 var(--font-display);
   letter-spacing: -.035em;
@@ -16,12 +16,12 @@
 .garden-empty p { margin: 1.25rem auto 2rem; }
 .garden-tools { display: grid; grid-template-columns: 1fr 14rem auto; gap: 1rem; }
 .garden-tools label { position: relative; }
-.garden-tools label svg { position: absolute; left: 1rem; top: 1rem; }
+.garden-tools label svg { position: absolute; inset-inline-start: 1rem; top: 1rem; }
 .garden-tools :is(input,select), .plant-editor select, .observations textarea {
   display: block; width: 100%; border: 1px solid #63765f;
   border-radius: var(--radius-field); padding: .75rem; background: #fffdf8;
 }
-.garden-tools input { padding-left: 3rem; }
+.garden-tools input { padding-inline-start: 3rem; }
 .garden-tools input::placeholder { color: #526356; }
 .garden-collection { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3rem 2rem; }
 .garden-card { border-bottom: 1px solid var(--color-line); }

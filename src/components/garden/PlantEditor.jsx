@@ -1,3 +1,4 @@
+import { useLanguage } from '../../hooks/useLanguage'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Pencil, Plus } from 'lucide-react'
@@ -6,13 +7,14 @@ import { commit, conditions, loadGarden, localNotice, selection, today } from '.
 import '../../pages/garden.css'
 
 export default function PlantEditor({ record, profile, analysis, index }) {
+  const { t } = useLanguage()
   const dialog = useRef(null)
   const lock = useRef(false)
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const [original, setOriginal] = useState(null)
   const item = selection(record ?? { analysis, index })
-  const label = record ? 'Edit plant' : 'Add to My Garden'
+  const label = record ? t('Edit plant') : t('Add to My Garden')
 
   useEffect(() => {
     if (original) {
@@ -36,7 +38,7 @@ export default function PlantEditor({ record, profile, analysis, index }) {
     if (!record && loadGarden().entries.some(entry =>
       selection(entry).plant.name === item.plant.name && entry.date === next.date &&
       entry.nickname.toLowerCase() === next.nickname.toLowerCase()) &&
-      !window.confirm('A plant with this name and date is already saved. Add a separate plant?')) return
+      !window.confirm(t('A plant with this name and date is already saved. Add a separate plant?'))) return
     lock.current = true
     const problem = commit(next)
     if (problem) {
@@ -52,19 +54,18 @@ export default function PlantEditor({ record, profile, analysis, index }) {
     <Button onClick={open} variant="secondary">{record ? <Pencil size={16} /> : <Plus size={17} />}{label}</Button>
     <dialog ref={dialog} className="plant-editor" aria-label={label} onClose={() => setOriginal(null)}>
       {original && <form onSubmit={submit}>
-        <p className="folio">{label}</p><h2>{item.plant.name}</h2>
-        <Input name="nickname" label="Nickname (optional)" maxLength={60} defaultValue={original.nickname} placeholder="e.g. Sunny" />
-        <Input name="date" label="Planting or acquisition date" type="date" required min="0001-01-01" max={today()} defaultValue={original.date} />
-        <label>Condition you’ve observed
-          <select name="condition" defaultValue={original.condition}>
-            {Object.entries(conditions).map(([id, text]) => <option key={id} value={id}>{text}</option>)}
+        <p className="folio">{label}</p><h2>{t(item.plant.name)}</h2>
+        <Input name="nickname" label={t("Nickname (optional)")} maxLength={60} defaultValue={original.nickname} placeholder={t("e.g. Sunny")} />
+        <Input name="date" label={t("Planting or acquisition date")} type="date" required min="0001-01-01" max={today()} defaultValue={original.date} />
+        <label>{t("Condition you’ve observed")}<select name="condition" defaultValue={original.condition}>
+            {Object.entries(conditions).map(([id, text]) => <option key={id} value={id}>{t(text)}</option>)}
           </select>
         </label>
-        <p className="text-sm">{localNotice}</p>
-        {error && <p role="alert">{error}</p>}
+        <p className="text-sm">{t(localNotice)}</p>
+        {error && <p role="alert">{t(error)}</p>}
         <div className="flex flex-wrap gap-3">
-          <Button type="submit">{record ? 'Save changes' : 'Save plant'}</Button>
-          <Button variant="secondary" onClick={() => dialog.current.close()}>Cancel</Button>
+          <Button type="submit">{record ? t('Save changes') : t('Save plant')}</Button>
+          <Button variant="secondary" onClick={() => dialog.current.close()}>{t("Cancel")}</Button>
         </div>
       </form>}
     </dialog>

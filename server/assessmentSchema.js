@@ -33,13 +33,21 @@ export function schemaFor(kind) {
     ['maxLength', 'pattern'].includes(key) ? undefined : value))
 }
 
-export function parseOutput(kind, raw) {
+export function parseOutput(kind, raw, language = 'en') {
   if (typeof raw !== 'string' || Buffer.byteLength(raw) > 32000) return null
   try {
     const value = JSON.parse(raw)
     if (!checks[kind](value)) return null
     // Safety statements come from the catalog and service only.
     const decoded = JSON.stringify(value).normalize('NFKC')
+    const arabic = decoded.replace(/[\u064B-\u065F\u0670ـ\u200B-\u200F]/g, '')
+    if (/حيوان|أليف|اليف|قطط|كلاب|(?:^|[^\p{L}])(?:[وفبل]?ال|[وفبل])?(?:قط|قطة|كلب|كلبة|سام|سامة|آمن|آمنة|آمنه|مضمون|مضمونة|سمية|ضار|ضارة)(?!\p{L})|نضمن|يضمن/u.test(arabic)) return null
+    if (language === 'ar') {
+      const localized = (item, key) => typeof item === 'string'
+        ? key === 'slug' || /[\u0621-\u064A]/.test(item)
+        : typeof item !== 'object' || Object.entries(item).every(([k, v]) => localized(v, k))
+      if (!localized(value)) return null
+    }
     if (/\b(pets?|cats?|dogs?|animals?|non.?toxic|harmless|guaranteed|safe)\b/i.test(decoded) ||
         /<\/?[a-z]/i.test(decoded)) return null
     return value

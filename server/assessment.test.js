@@ -6,6 +6,10 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import test from 'node:test'
 import { createApp } from './app.js'
+import { plants } from '../src/data/plants.js'
+import { questions, groups } from '../src/data/questions.js'
+import { plantNames } from '../src/data/plantNames.js'
+import arabic from '../src/data/arabic.json' with { type: 'json' }
 import { assessmentInput } from '../src/utils/assessmentInput.js'
 
 const profile = {
@@ -143,4 +147,60 @@ test('equivalent simultaneous submissions consume only one slot', async t => {
   assert.equal(duplicate.status, 409)
   assert.equal((await first).status, 200)
   assert.equal((await post()).status, 429)
+})
+
+test('Arabic assessment language, recognized names, privacy and safety checks', async t => {
+  const details = JSON.parse(response.replaceAll(/Mock \w+/g, 'إرشادات للنبات'))
+  details.guide.watering = 'افحص رطوبة التربة واسق عند جفاف السطح.'
+  const prompts = []
+  const post = await setup(t, async request => {
+    prompts.push(request)
+    return JSON.stringify(details)
+  })
+  const body = { ...profile, language: 'ar', mode: 'custom', plantSlug: null, customPlantName: 'مونستيرا' }
+  assert.equal((await post({ ...body, language: 'invalid' })).status, 400)
+  assert.equal(prompts.length, 0)
+  const result = await (await post(body)).json()
+  assert.equal(result.plant.name, 'Monstera')
+  assert.equal(result.guide.watering, details.guide.watering)
+  assert.match(prompts[0].systemInstruction, /Modern Standard Arabic/)
+  assert.doesNotMatch(prompts[0].contents, /private/)
+  details.explanation = 'آمن للقطط'
+  assert.equal((await post(body)).status, 502)
+  details.explanation = 'تقييم'
+  details.guide.watering = 'افحص رطوبة التربة ثم اسقِ كل يوم.'
+  assert.equal((await post(body)).status, 502)
+  details.guide.watering = 'Check moisture.'
+  assert.equal((await post(body)).status, 502)
+})
+
+test('Arabic recommendations keep catalog slugs and guide fields', async t => {
+  const arabicGuide = Object.fromEntries(Object.keys(guide).map(key => [key, 'تفقّد النبات']))
+  arabicGuide.watering = 'افحص رطوبة التربة قبل الري.'
+  const post = await setup(t, async () => JSON.stringify({
+    explanation: 'خيارات للشرفة',
+    recommendations: [{ slug: 'basil', score: 82, explanation: 'مناسب للشمس', guide: arabicGuide }],
+  }))
+  const result = await (await post({ ...profile, mode: 'recommend', plantSlug: null, language: 'ar' })).json()
+  assert.equal(result.recommendations[0].plant.slug, 'basil')
+  assert.deepEqual(result.recommendations[0].guide, arabicGuide)
+})
+
+test('Arabic catalog and questionnaire labels cover the canonical data', () => {
+  for (const plant of plants) {
+    for (const [key, value] of Object.entries(plant)) {
+      if (['id', 'slug', 'scientific', 'image', 'source'].includes(key)) continue
+      assert.ok(plantNames[value] || arabic[value], value)
+    }
+    const input = assessmentInput({ ...profile, mode: 'custom', plantSlug: null, customPlantName: plantNames[plant.name] })
+    assert.equal(input.customPlantName, plant.name)
+  }
+  for (const question of questions) {
+    const labels = [question.hint, ...(question.fields ?? []).map(field => field[1])]
+    for (const group of groups(question)) {
+      labels.push(group.label, group.title)
+      for (const [, label, , help] of group.choices) labels.push(label, help)
+    }
+    for (const label of labels.filter(Boolean)) assert.ok(arabic[label], label)
+  }
 })

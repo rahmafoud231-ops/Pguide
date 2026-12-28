@@ -37,7 +37,7 @@ Score 0 to 100 as an estimated fit, not a survival probability. Avoid guarantees
 Care means check-in frequency, never plant count. If care is less than daily, make daily observations optional and adapt the routine to actual availability.
 Compare the actual hours of light, pot size and temperature range against each plant's needs. Explain tradeoffs, including at temperature extremes. Do not give strong scores (80+) where space, light or required care are insufficient. Prefer fewer matches to unsuitable ones.
 If separationRequired is true, make the fit conditional on complete physical separation. An elevated pot alone cannot ensure this.
-Give practical, personalized advice in plain English. Each guide field should be one short sentence. The watering field must specify a soil moisture or dryness check and when to water, never a fixed interval. Describe milestones as possibilities dependent on conditions, never promised dates. Keep lists short.`,
+Give practical, personalized advice in ${input.language === 'ar' ? 'clear Modern Standard Arabic for every prose value, including the explanations and guide. Keep JSON keys and slug identifiers unchanged. Use رطوبة التربة or جفاف التربة in the watering field' : 'plain English'}. Each guide field should be one short sentence. The watering field must specify a soil moisture or dryness check and when to water, never a fixed interval. Describe milestones as possibilities dependent on conditions, never promised dates. Keep lists short.`,
     contents: JSON.stringify({ target: selected?.slug ?? input.customPlantName,
       separationRequired: kind === 'selected' && input.answers.petSafety !== 'none' &&
         selected?.safety !== 'Non-toxic to cats and dogs.',
