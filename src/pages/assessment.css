@@ -1,0 +1,83 @@
+.assessment, .assessment-message {
+  color: var(--color-forest);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.assessment {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 40rem);
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2rem, 4vw, 5rem);
+}
+.assessment aside {
+  background: var(--color-pale);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+.assessment aside img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.assessment aside div { padding: 1.75rem; }
+.assessment :is(h1,h2), .assessment-message h1 {
+  font: 600 clamp(2.4rem, 3.6vw, 3.6rem)/1.04 var(--font-display);
+  letter-spacing: -.035em;
+  margin-bottom: 1rem;
+}
+.assessment h2 { font-size: 2.25rem; margin-top: .25rem; }
+.assessment h1:focus { outline: none; }
+.assessment progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: .4rem 0 2rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--color-pale);
+  accent-color: var(--color-forest);
+}
+.assessment progress::-webkit-progress-bar { background: var(--color-pale); }
+.assessment progress::-webkit-progress-value { background: var(--color-forest); }
+.assessment fieldset, .extras { margin-top: 1.25rem; min-width: 0; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .95rem 1.15rem;
+  margin-top: .6rem;
+  border: 1px solid var(--color-sage);
+  border-radius: var(--radius-field);
+  background: #fffdf8;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color .18s;
+}
+.choice:has(:checked), .choice:hover { background: var(--color-pale); }
+.choice:has(:checked) { border-color: var(--color-forest); box-shadow: inset 0 0 0 1px var(--color-forest); }
+.choice input { order: 1; margin-left: auto; width: 1.1rem; height: 1.1rem; accent-color: var(--color-forest); }
+.choice input, .choice svg { flex-shrink: 0; }
+.choice small { display: block; font-weight: 400; }
+.assessment [role=alert] { margin-top: .6rem; color: #862d18; }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.extras input { min-width: 0; width: 100%; }
+.assessment-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-top: 1.8rem; }
+.restart, .profile-row button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 600; font-size: .9rem; }
+.restart:hover, .profile-row button:hover { text-decoration: underline; }
+.assessment-message { width: min(42rem, 90vw); margin: 4rem auto; text-align: center; }
+.assessment-message > p { margin-bottom: 1.5rem; }
+.profile-list { text-align: left; margin-block: 1.75rem; }
+.profile-row { display: flex; align-items: start; gap: .8rem; padding: .9rem 0; border-top: 1px solid var(--color-line); }
+.profile-row dl { flex: 1; }
+.profile-row dl div { display: grid; grid-template-columns: 42% 1fr; gap: .6rem; padding: .25rem 0; }
+.profile-row dt { font-weight: 600; }
+@media (max-width: 800px) {
+  .assessment { grid-template-columns: minmax(0, 40rem); gap: 1rem; padding-top: 1.25rem; }
+  .assessment aside { display: flex; align-items: center; border-radius: var(--radius-field); }
+  .assessment aside img { width: 5rem; align-self: stretch; }
+  .assessment aside div { padding: .7rem; }
+  .assessment aside h2 { font-size: 1.6rem; margin: 0; }
+  .assessment aside p:last-child { display: none; }
+  .profile-row dl div { grid-template-columns: 1fr; gap: .1rem; }
+  .assessment-actions .button { padding-inline: 1rem; }
+  .assessment progress { margin-bottom: 1.25rem; }
+}

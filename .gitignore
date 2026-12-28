@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+/README.vite.md
+coverage/
+.vite/
+*.tmp
+*.tsbuildinfo
+
+# Local environment and API credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+secrets/
+secrets.*
+credentials.*
+api-key*
+api_key*
+*.pem
+*.key
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

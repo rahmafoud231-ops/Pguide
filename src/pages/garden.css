@@ -1,0 +1,66 @@
+.journal, .plant-editor {
+  color: var(--color-forest);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.garden-intro { background: var(--color-pale); }
+.garden-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: clamp(2rem,4vw,4rem); }
+.garden-heading img { width: min(23vw, 15rem); margin-right: 6%; }
+.journal :is(h1,h2), .report .plant-editor h2 {
+  font: 600 clamp(2rem, 3vw, 3.2rem)/1.05 var(--font-display);
+  letter-spacing: -.035em;
+}
+.journal h1 { font-size: clamp(3.25rem, 6.5vw, 6rem); margin-bottom: .8rem; }
+.journal em { color: #76573f; }
+.garden-empty { text-align: center; max-width: 35rem; margin: 2rem auto; }
+.garden-empty p { margin: 1.25rem auto 2rem; }
+.garden-tools { display: grid; grid-template-columns: 1fr 14rem auto; gap: 1rem; }
+.garden-tools label { position: relative; }
+.garden-tools label svg { position: absolute; left: 1rem; top: 1rem; }
+.garden-tools :is(input,select), .plant-editor select, .observations textarea {
+  display: block; width: 100%; border: 1px solid #63765f;
+  border-radius: var(--radius-field); padding: .75rem; background: #fffdf8;
+}
+.garden-tools input { padding-left: 3rem; }
+.garden-tools input::placeholder { color: #526356; }
+.garden-collection { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3rem 2rem; }
+.garden-card { border-bottom: 1px solid var(--color-line); }
+.garden-card > a:first-child { display: block; }
+.garden-card img { width: 100%; aspect-ratio: 1.42; object-fit: cover; border-radius: var(--radius-field); background: var(--color-pale); }
+.garden-card img.sprig { object-fit: contain; padding: 12%; }
+.garden-card svg { flex-shrink: 0; }
+.garden-card a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24rem; }
+.garden-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: 1rem; font-size: .9rem; }
+.journal-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; font-size: .92rem; text-decoration: underline; text-underline-offset: .23rem; }
+.local-notice { font-size: .9rem; margin-block: 2rem 1rem; color: #526356; }
+.plant-editor {
+  width: min(30rem, 93vw); margin: auto; padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius-panel); background: var(--color-cream);
+}
+.plant-editor::backdrop { background: #172c23a6; }
+.plant-editor form { display: grid; gap: 1rem; }
+.plant-editor .folio, .report .plant-editor h2 { margin: 0; }
+.plant-editor label { font-weight: 600; }
+.plant-editor select { margin-top: .5rem; font-weight: 400; }
+.plant-editor input { width: 100%; min-width: 0; }
+.plant-editor [role=alert], .journal [role=alert] { color: #842f20; }
+.garden-detail.report { padding-top: 1.5rem; }
+.observations textarea { margin-block: .6rem; resize: vertical; }
+.observations article { border-top: 1px solid var(--color-line); padding-block: .8rem; }
+.observations form { margin-bottom: 1.5rem; }
+.observations form button { margin: 0 .6rem .5rem 0; }
+.care-notes { padding: clamp(1.25rem, 3vw, 2.75rem); align-self: start; border: 1px solid var(--color-sage); border-radius: var(--radius-field); }
+.care-notes > div { margin-block: 1.25rem; }
+@media (max-width: 950px) {
+  .garden-collection { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .garden-tools { grid-template-columns: 1fr auto; }
+  .garden-tools label { grid-column: 1/-1; }
+}
+@media (max-width: 620px) {
+  .garden-collection { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .garden-heading img { margin: 0; }
+  .journal h1 { font-size: clamp(2.55rem, 11vw, 3.75rem); }
+  .garden-tools { gap: .65rem; }
+  .garden-tools .button { padding-inline: .75rem; }
+  .garden-tools select { min-width: 0; padding-inline: .4rem; font-size: .92rem; }
+}

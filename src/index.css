@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #294536;
+  --color-sage: #a8b99d;
+  --color-cream: #f8f6ef;
+  --color-earth: #8b6b53;
+  --color-pale: #e8ede3;
+  --color-charcoal: #26332b;
+  --color-line: #2945362b;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 5vw, 5rem);
+  --radius-field: 0.625rem;
+  --radius-panel: 1.25rem;
+  --shadow-soft: 0 6px 24px #2945360d;
+  --default-transition-duration: 180ms;
+}
+
+@layer base {
+  body { @apply bg-cream font-sans text-charcoal; }
+  #root { @apply flex min-h-dvh flex-col; }
+  main { @apply grid flex-1 items-center; }
+  main:focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--color-earth); outline-offset: 4px; }
+  a, button, input { @apply transition-colors; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@layer components {
+  .wrapper { @apply mx-auto w-full max-w-[90rem] px-gutter; }
+  .skip { @apply absolute top-3 left-3 z-10 -translate-y-[200%] bg-cream p-3 focus:translate-y-0; }
+  .wordmark { @apply inline-flex items-center gap-1 font-display text-4xl font-bold tracking-tight text-forest; }
+  .masthead { @apply flex flex-wrap items-center gap-x-3 py-4 md:justify-between md:py-5; }
+  .masthead .wordmark { @apply mr-auto md:mr-0; }
+  .menu-button { @apply order-last grid size-11 place-items-center text-forest md:hidden; }
+  #navigation { @apply order-last hidden w-full flex-col gap-1 pt-4 text-sm font-semibold md:order-none md:flex md:w-auto md:flex-row md:gap-8 md:pt-0; }
+  #navigation.expanded { display: flex; }
+  #navigation a { @apply py-3 underline-offset-8; }
+  #navigation a:hover, #navigation a[aria-current] { @apply underline decoration-earth decoration-2; }
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-3 rounded-full border px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60; }
+  .button-primary { @apply border-forest bg-forest text-cream hover:bg-charcoal; }
+  .button-secondary { @apply border-forest text-forest hover:bg-pale; }
+  .eyebrow { @apply mb-4 flex items-center justify-center gap-4 text-xs font-semibold tracking-[0.18em] text-forest uppercase; }
+  .eyebrow::before, .eyebrow::after { content: ""; @apply h-px w-10 bg-sage; }
+  .editorial { @apply font-display font-semibold tracking-[-0.04em] text-forest; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; }
+  .editorial em { @apply text-earth; }
+  @media (width < 48rem) {
+    .masthead .button { @apply px-3; }
+    .masthead { @apply gap-x-1; }
+    .editorial em { display: block; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
