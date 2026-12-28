@@ -7,8 +7,13 @@ const fields = questions.flatMap(q => q.fields ?? []).map(([name]) => name)
 const allowed = new Set([...fields, ...questions.flatMap(groups).map(g => g.key)])
 
 export function validateAssessment(req, res, next) {
-  if (req.get('origin') && !/^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.get('origin'))) {
-    return res.status(403).json({ error: 'Local requests only.' })
+  const origin = req.get('origin')
+  const publicOrigin = req.app.locals.publicOrigin
+  const allowedOrigin = publicOrigin
+    ? origin === publicOrigin
+    : !origin || /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)
+  if (!allowedOrigin) {
+    return res.status(403).json({ error: 'Origin not allowed.' })
   }
   if (!req.is('application/json')) return res.status(415).json({ error: 'JSON required.' })
   const body = req.body
