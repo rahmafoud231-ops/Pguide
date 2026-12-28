@@ -6,7 +6,7 @@ From “Will it grow here?” to “What should I check today?”
 
 ## Short description
 
-Pguide helps beginners choose plants for their space, understand the trade-offs and build a care routine around what they observe. A Gemini assessment becomes a growing guide, a personal garden and a daily journal.
+Pguide helps beginners choose plants and care for them in English or Arabic. A Gemini assessment turns the conditions in your space into a growing guide you can follow in your garden journal.
 
 ## Inspiration
 
@@ -17,6 +17,8 @@ A calendar can remind you to water basil. It can’t tell you whether the soil i
 Explore 15 plant profiles, check a recognized plant by name or ask for ranked suggestions. Eight steps capture conditions like sunlight, temperature, space, experience, time and pet access. Pguide explains the estimated fit and what might need to change.
 
 Save a plant and its guide to My Garden. Give two pots of the same herb different names and track them separately. Today’s Care turns guidance into adjustable checks. You can record moist soil, confirm watering, postpone a task or correct a journal entry. The goal is to help people avoid unnecessary watering and learn from their own plants.
+
+Try searching for basil in English or ريحان in Arabic. The EN / العربية switch works on phones and desktops. In Arabic, the layout reads right to left, from the first question to the daily care checklist. New guides use your chosen language, while saved advice and personal notes keep their original wording.
 
 ## How we built it
 
@@ -44,4 +46,4 @@ JavaScript, React, React Router, Vite, Tailwind CSS, Motion, Lucide, Node.js, Ex
 
 ## Project credits
 
-Google Gemini for plant assessments. OpenAI Codex assisted with coding, testing and documentation. Plant references from NC State Extension. Unsplash photographers are credited individually in IMAGE_CREDITS.md in the source repository. Cormorant Garamond and DM Sans via Google Fonts. Icons by Lucide. The collection image shows a synthetic garden. The basil assessment and guide screenshots show real Gemini output for a demonstration profile.
+Google Gemini for plant assessments. OpenAI Codex assisted with coding, testing and documentation. Plant references from NC State Extension. Unsplash photographers are credited individually in IMAGE_CREDITS.md in the source repository. Cormorant Garamond, DM Sans and Tajawal via Google Fonts. Icons by Lucide. The collection image shows a synthetic garden. The basil assessment and guide screenshots show real Gemini output for a demonstration profile.

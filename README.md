@@ -6,11 +6,23 @@ A sunny balcony can suit basil and still be a difficult place to keep it watered
 
 ![Pguide home](submission/screenshots/01-home.png)
 
+## English and Arabic · الإنجليزية والعربية
+
+Pguide opens in English. Choose **العربية** in the desktop or mobile navigation for a right-to-left layout with Tajawal typography. Switch back with **EN** at any time. This browser remembers your choice.
+
+Try searching for **ريحان** or **basil**. You can complete the questionnaire, manage your garden and review care reminders in either language. New Gemini assessments and growing guides use the language selected when you submit. Switching languages preserves existing AI responses, nicknames, notes and care history in their original form.
+
+<div dir="rtl" lang="ar">
+
+اختر **العربية** من شريط التنقّل لتصفّح الموقع من اليمين إلى اليسار. ابحث عن الريحان، وأكمل التقييم، وتابع العناية بنباتاتك. تبقى الأدلة المحفوظة وملاحظاتك بلغتها الأصلية.
+
+</div>
+
 ## Try it locally
 
 Use Git, Node.js 26 and npm (tested with Node 26.15.1 and npm 11.21.3). New assessments require internet access and a Gemini key with access to the configured model. Follow [Google’s key instructions](https://ai.google.dev/gemini-api/docs/api-key) or open [AI Studio](https://aistudio.google.com/apikey). Check your account’s quota and billing before submitting.
 
-From PowerShell, after the project source has been published, run
+From PowerShell, run
 
 ```powershell
 git clone https://github.com/rahmafoud231-ops/Pguid-.git
@@ -45,7 +57,7 @@ Screenshots use demonstration profiles. Basil results and guidance came from a r
 
 React 19, JavaScript, React Router, Tailwind CSS, Motion and Lucide run in Vite. Vite proxies /api to loopback Express. The server validates a limited profile, calls Gemini through @google/genai and checks structured JSON with Ajv. The browser stores the resulting guide and schedules care locally. See [architecture](submission/ARCHITECTURE.md).
 
-Run `npm.cmd run lint`, `npm.cmd run test:server` (mocked provider), `npm.cmd run test:care` and `npm.cmd run build`. The build produces frontend assets only. A static host cannot run the API.
+Run `npm.cmd run lint`, `npm.cmd run test:server` (mocked provider), `npm.cmd run test:care` and `npm.cmd run build`. The build produces frontend assets only. For production on Render, run `npm start` after building. Express serves the frontend and API together. Keep the Gemini key in the server environment.
 
 ## Privacy and limits
 
@@ -57,4 +69,4 @@ Run `npm.cmd run lint`, `npm.cmd run test:server` (mocked provider), `npm.cmd ru
 
 ## Credits
 
-See [photo credits and licensing](IMAGE_CREDITS.md) for Unsplash photographers. Catalog profiles link to [NC State Extension](https://plants.ces.ncsu.edu/). Typography uses Cormorant Garamond and DM Sans via Google Fonts. Icons by Lucide. Google Gemini powers assessments. OpenAI Codex assisted with implementation, testing and documentation.
+See [photo credits and licensing](IMAGE_CREDITS.md) for Unsplash photographers. Catalog profiles link to [NC State Extension](https://plants.ces.ncsu.edu/). Typography uses Cormorant Garamond, DM Sans and Tajawal via Google Fonts. Icons by Lucide. Google Gemini powers assessments. OpenAI Codex assisted with implementation, testing and documentation.
