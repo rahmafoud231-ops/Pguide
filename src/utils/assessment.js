@@ -1,4 +1,5 @@
 import { plants } from '../data/plants.js'
+import { gbifTarget } from './gbif.js'
 import { groups, questions } from '../data/questions.js'
 
 const prefix = 'pguid.assessment.v1.'
@@ -22,7 +23,7 @@ export function selectedPlant(target) {
 }
 
 export function plantName(target) {
-  return selectedPlant(target)?.name ?? target.customPlantName
+  return selectedPlant(target)?.name ?? gbifTarget(target.customPlantName)?.name ?? target.customPlantName
 }
 
 export function missingGroup(question, answers) {

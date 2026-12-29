@@ -1,4 +1,6 @@
 import { Router } from 'express'
+import { verifySpecies } from './gbif.js'
+import { gbifTarget } from '../src/utils/gbif.js'
 import { rateLimit } from 'express-rate-limit'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { apiKey, dailyLimit, model } from './config.js'
@@ -30,7 +32,7 @@ function reserve(limit, file) {
 function identity(plant, input) {
   return {
     name: plant?.name ?? input.customPlantName,
-    scientific: plant?.scientific ?? null, slug: plant?.slug ?? null,
+    scientific: plant?.scientific ?? input.gbif?.scientific ?? null, slug: plant?.slug ?? null,
     catalogSource: plant?.source ?? null,
     petSafety: plant?.safety ?? customSafety(input.customPlantName).advice,
   }
@@ -63,6 +65,7 @@ function complete(input, context, output) {
 }
 
 export function assessmentRoute({
+  verify = verifySpecies,
   generate = generateAssessment, limit = dailyLimit, timeout = 35000,
   file = new URL('./usage.local', import.meta.url),
 } = {}) {
@@ -74,6 +77,18 @@ export function assessmentRoute({
   })
   router.post('/', throttle, validateAssessment, async (req, res) => {
     const input = req.assessment
+    const target = gbifTarget(input.customPlantName)
+    if (target) {
+      try {
+        const record = await verify(target.key)
+        if (record?.target !== input.customPlantName)
+          return res.status(422).json({ error: 'Species could not be verified.' })
+        input.gbif = record
+        input.customPlantName = record.scientific
+      } catch {
+        return res.status(503).json({ error: 'GBIF unavailable' })
+      }
+    }
     const key = JSON.stringify(input)
     if (active.has(key)) return res.status(409).json({ error: 'Assessment already in progress.' })
     if (generate === generateAssessment && (!apiKey || !/^gemini-[a-z0-9.-]+$/i.test(model))) {

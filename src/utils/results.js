@@ -1,5 +1,6 @@
 import { plants } from '../data/plants.js'
 import { assessmentInput } from './assessmentInput.js'
+import { gbifTarget } from './gbif.js'
 
 export const guideGroups = [
   ['Getting started', [['preparation', 'Preparation']]],
@@ -51,7 +52,7 @@ export function validAnalysis(result, profile) {
   const plant = plants.find(p => p.slug === input.plantSlug || p.name === input.customPlantName)
   if (plant) seen.add(plant.slug)
   return result.plant?.slug === (plant?.slug ?? null) &&
-    result.plant.name === (plant?.name ?? input.customPlantName) &&
+    result.plant.name === (plant?.name ?? gbifTarget(input.customPlantName)?.name ?? input.customPlantName) &&
     (plant ? result.plant.petSafety === plant.safety : text(result.plant.petSafety)) &&
     validItem(result) && Object.keys(factors).every(key => text(result.compatibility?.[key])) &&
     list(result.strengths, 4, text) && list(result.challenges, 4, text) &&

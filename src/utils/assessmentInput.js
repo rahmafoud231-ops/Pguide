@@ -1,4 +1,5 @@
 import { recognizedName } from '../data/plantNames.js'
+import { gbifTarget } from './gbif.js'
 import { plants } from '../data/plants.js'
 import { questions, groups } from '../data/questions.js'
 
@@ -21,7 +22,9 @@ export function assessmentInput(profile) {
 
   const { schemaVersion, mode, plantSlug } = profile
   let customPlantName = null
-  if (mode === 'custom') {
+  if (mode === 'custom' && gbifTarget(profile.customPlantName)) {
+    customPlantName = profile.customPlantName
+  } else if (mode === 'custom') {
     const name = recognizedName(profile.customPlantName).trim().toLowerCase()
     const plant = plants.find(p => [p.name, p.scientific, p.slug].some(v => v.toLowerCase() === name))
     customPlantName = plant?.name ?? names.find(v => v.toLowerCase() === name)

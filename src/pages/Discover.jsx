@@ -6,6 +6,7 @@ import { useSearchParams } from 'react-router-dom'
 import { Container } from '../components/ui/Content'
 import { Button } from '../components/ui/Controls'
 import PlantCard from '../components/plants/PlantCard'
+import Worldwide from '../components/plants/Worldwide'
 import { plants } from '../data/plants'
 import './catalog.css'
 
@@ -16,6 +17,7 @@ export default function Discover() {
   const { t, count } = useLanguage()
   const [params] = useSearchParams()
   const [filters, setFilters] = useState(defaults)
+  const [worldwide, setWorldwide] = useState(false)
   const { query, category, difficulty, location } = filters
   const update = (key, value) => setFilters(current => ({ ...current, [key]: value }))
   const term = normalizeName(query)
@@ -39,6 +41,11 @@ export default function Discover() {
         <h1>{t("Discover")} <em>{t("plants")}</em></h1>
         <p>{t("From kitchen herbs to leafy houseplants, find a plant for your space.")}</p>
       </header>
+      <div className="categories mb-5">
+        <button aria-pressed={!worldwide} onClick={() => setWorldwide(false)}>{t('The plant collection')}</button>
+        <button aria-pressed={worldwide} onClick={() => setWorldwide(true)}>{t('Worldwide search')}</button>
+      </div>
+      {worldwide ? <Worldwide initial={query} /> : <>
       <div className="tools">
         <label className="lookup">
           <Search size={20} />
@@ -73,6 +80,7 @@ export default function Discover() {
             <Button to={'/assessment?mode=custom&plant=' + encodeURIComponent(query.trim())}>{t("Assess this plant with AI")}</Button>
           </>}
       </section>}
+      </>}
     </Container>
     <section className="recommend">
       <Sprout className="mx-auto mb-4" size={34} />

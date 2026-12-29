@@ -11,6 +11,8 @@ import { questions, groups } from '../src/data/questions.js'
 import { plantNames } from '../src/data/plantNames.js'
 import arabic from '../src/data/arabic.json' with { type: 'json' }
 import { assessmentInput } from '../src/utils/assessmentInput.js'
+import { validAnalysis } from '../src/utils/results.js'
+import { validateProfile } from '../src/utils/assessment.js'
 
 const profile = {
   schemaVersion: 1, mode: 'plant', plantSlug: 'basil', customPlantName: null,
@@ -30,6 +32,24 @@ const selected = {
   strengths: ['Mock strength'], challenges: [], adjustments: ['Mock adjustment'], alternatives: [],
 }
 const response = JSON.stringify(selected)
+
+test('GBIF verifies the exact species before generation and saved guides validate offline', async t => {
+  const target = 'GBIF:2868241:Monstera deliciosa'
+  const body = { ...profile, mode: 'custom', plantSlug: null, customPlantName: target }
+  const prompts = []
+  const post = await setup(t, async request => {
+    prompts.push(request)
+    return response
+  }, { verify: async key => key === 2868241 ? { target, scientific: 'Monstera deliciosa' } : null })
+  assert.equal((await post({ ...body, customPlantName: target + ' fake' })).status, 422)
+  assert.equal((await post({ ...body, customPlantName: target.replace('2868241', '55') })).status, 422)
+  const result = await (await post(assessmentInput(body))).json()
+  assert.equal(prompts.length, 1)
+  assert.equal(JSON.parse(prompts[0].contents).target, 'Monstera deliciosa')
+  assert.doesNotMatch(prompts[0].contents, /private|GBIF:/)
+  assert.equal(result.plant.scientific, 'Monstera deliciosa')
+  assert.ok(validAnalysis(result, validateProfile(body)))
+})
 
 async function setup(t, generate, options = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'pguide-'))
